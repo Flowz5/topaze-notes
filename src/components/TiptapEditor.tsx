@@ -7,11 +7,6 @@ import TaskItem from '@tiptap/extension-task-item';
 import TaskList from '@tiptap/extension-task-list';
 import { TableKit } from '@tiptap/extension-table';
 import StarterKit from '@tiptap/starter-kit';
-import CodeBlockLowlight from '@tiptap/extension-code-block-lowlight';
-import { createLowlight, common } from 'lowlight';
-import 'highlight.js/styles/atom-one-dark.css';
-
-const lowlight = createLowlight(common);
 
 // Origine donnée aux mises à jour Yjs reçues de Firestore (déjà sauvegardées)
 const FIRESTORE_ORIGIN = 'firestore';
@@ -157,14 +152,13 @@ function EditorInner({ ydoc, provider, noteId, hasState, flushRef, initialConten
   // Extensions et props créées UNE fois par document : si elles changent à chaque rendu,
   // Tiptap reconfigure ProseMirror (view.setProps) à chaque rendu, donc à chaque frappe.
   const extensions = useMemo(() => [
-    StarterKit.configure({ codeBlock: false }),
+    StarterKit,
       TaskList,
       TaskItem.configure({
         nested: true,
       }),
       TableKit.configure({ table: { resizable: false, renderWrapper: true } }),
       TaskShortcuts,
-      CodeBlockLowlight.configure({ lowlight }),
       Markdown,
       Collaboration.configure({
         document: ydoc,
